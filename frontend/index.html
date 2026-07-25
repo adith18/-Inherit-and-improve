@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order API Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">Commerce control center</p>
+          <h1>Run your orders from a refined, real-time dashboard.</h1>
+          <p class="hero-copy">
+            Browse the catalog, build a cart, and confirm orders with a cleaner customer experience.
+          </p>
+          <div class="hero-stats">
+            <div class="metric-card">
+              <span class="metric-label">Products</span>
+              <strong id="statsProducts">0</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Basket</span>
+              <strong id="statsBasket">$0.00</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Orders</span>
+              <strong id="statsOrders">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-heading">
+            <h2>Secure access</h2>
+            <span id="authBadge" class="badge">Guest</span>
+          </div>
+          <input id="username" type="text" placeholder="Username" />
+          <input id="password" type="password" placeholder="Password" />
+          <button id="loginBtn">Sign in</button>
+          <p id="status" class="status">Not signed in</p>
+          <div class="mini-stats">
+            <div>
+              <span>Cart total</span>
+              <strong id="cartTotal">$0.00</strong>
+            </div>
+            <div>
+              <span>Status</span>
+              <strong id="authState">Guest</strong>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-grid">
+        <section class="catalog-card">
+          <div class="section-header">
+            <div>
+              <h2>Catalog</h2>
+              <p>Pick your products and add them to the basket.</p>
+            </div>
+            <span id="catalogCount" class="pill">0 items</span>
+          </div>
+          <div id="productList" class="product-list"></div>
+        </section>
+
+        <section class="order-card">
+          <div class="section-header">
+            <div>
+              <h2>Current order</h2>
+              <p>Review your basket before checkout.</p>
+            </div>
+            <span id="orderCount" class="pill">0 items</span>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-card">
+              <span>Basket total</span>
+              <strong id="summaryTotal">$0.00</strong>
+            </div>
+            <div class="summary-card">
+              <span>Recent orders</span>
+              <strong id="summaryOrders">0</strong>
+            </div>
+          </div>
+
+          <div id="orderItems" class="order-items"></div>
+          <div class="order-form">
+            <input id="couponCode" type="text" placeholder="Coupon code" />
+            <button id="placeOrderBtn">Place order</button>
+          </div>
+          <div id="orderMessage" class="message"></div>
+          <div class="orders-history">
+            <div class="section-header compact">
+              <h3>Recent orders</h3>
+            </div>
+            <div id="ordersList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
